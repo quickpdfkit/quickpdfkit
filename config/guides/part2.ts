@@ -533,7 +533,7 @@ export const splitForSize: BlogPost = {
     {
       type: "p",
       parts: [
-        "Split PDF does not ask how many megabytes you need. In range mode, a vertical bar starts a new file. For the four-part result above, the range is 1-2|3-4|5-6|7-8. That is four downloads, not eight, and not one. A comma does not start a new file. 1-2,3-4 is a list of pages that becomes one file per page. I have watched that surprise people who wanted chapters. The ",
+        "Split PDF does not ask how many megabytes you need. In range mode, a vertical bar starts a new file. For the four-part result above, the range is 1-2|3-4|5-6|7-8. That is four downloads, not eight, and not one. A comma does not start a new file. 1-2,3-4 is a list of pages that becomes one file per page. That is easy to trip over if you wanted one file per chapter. The ",
         { href: "/blog/how-to-split-a-large-pdf-safely", label: "split guide" },
         " covers the bar in more detail. For a size cap, the bar is how you group the pages you already measured.",
       ],
