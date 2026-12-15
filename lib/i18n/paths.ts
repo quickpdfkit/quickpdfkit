@@ -1,6 +1,4 @@
-import { isLocale, type AppLocale, type Locale } from "./locales";
-
-const LOCALE_LIST: AppLocale[] = ["en", "es", "ar", "fr", "pt", "hi"];
+import { isLocale, type AppLocale } from "./locales";
 
 const LOCALIZED_STATIC_PATHS = new Set(["/tools", "/contact"]);
 
@@ -38,15 +36,10 @@ export function pathForLocale(pathname: string, target: AppLocale): string {
 }
 
 export function languageAlternates(englishPath: string): Record<string, string> {
-  const languages: Record<string, string> = {
+  return {
     en: englishPath,
     "x-default": englishPath,
   };
-  for (const locale of LOCALE_LIST) {
-    if (locale === "en") continue;
-    languages[locale] = localizedPath(locale as Locale, englishPath);
-  }
-  return languages;
 }
 
 export function toolIdFromHref(href: string): string {

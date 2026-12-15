@@ -1,6 +1,6 @@
 import { toolsMap } from "@/config/tools";
 import { toolHowToById } from "@/config/toolGuides";
-import { duplicateToolCanonical, toolPages } from "@/config/toolPages";
+import { coreToolIds, toolPages } from "@/config/toolPages";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ToolPageWrapper from "@/components/layout/ToolPageWrapper";
@@ -8,7 +8,8 @@ import ClientTool from "@/components/tools/ClientTool";
 import ToolPageHeading from "@/components/tools/ToolPageHeading";
 import ToolArticle from "@/components/tools/ToolArticle";
 import JsonLd from "@/components/seo/JsonLd";
-import { NOINDEX_FOLLOW, faqPageJsonLd, howToJsonLd, pageMetadata, webApplicationJsonLd } from "@/lib/seo";
+import SiteScripts from "@/components/seo/SiteScripts";
+import { faqPageJsonLd, howToJsonLd, pageMetadata, webApplicationJsonLd } from "@/lib/seo";
 
 interface ToolPageProps {
   params: Promise<{ id: string }>;
@@ -18,7 +19,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(toolsMap).map((id) => ({ id }));
+  return coreToolIds.map((id) => ({ id }));
 }
 
 export async function generateMetadata({
@@ -35,15 +36,12 @@ export async function generateMetadata({
     };
   }
 
-  const indexable = Boolean(toolPages[id]);
-
   return pageMetadata({
     title: toolData.metadata.title,
     description: toolData.metadata.description,
     path: `/tools/${id}`,
-    canonicalPath: duplicateToolCanonical[id] ?? `/tools/${id}`,
+    canonicalPath: `/tools/${id}`,
     keywords: toolData.metadata.keywords,
-    robots: indexable ? undefined : NOINDEX_FOLLOW,
   });
 }
 
@@ -61,6 +59,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <>
+      <SiteScripts />
       <JsonLd
         data={webApplicationJsonLd({
           name: toolData.metadata.title,

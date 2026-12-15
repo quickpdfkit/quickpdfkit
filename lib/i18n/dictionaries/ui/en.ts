@@ -40,6 +40,7 @@ export const enUi: UiCopy = {
     tools: "Tools",
     about: "About",
     contact: "Contact",
+    guides: "Guides",
     allTools: "All Tools",
     search: "Search",
     convertToPdf: "Convert to PDF",
@@ -86,7 +87,7 @@ export const enUi: UiCopy = {
     exploreTools: "Explore Tools",
     learnMore: "Learn More",
     stats: [
-      { value: "48", label: "Free Tools" },
+      { value: "18", label: "Free Tools" },
       { value: "100%", label: "In-Browser" },
       { value: "No", label: "Signup Needed" },
     ],
@@ -140,14 +141,14 @@ export const enUi: UiCopy = {
     titleLead: "Powerful",
     titleAccent: "PDF Tools",
     subtitle:
-      "Everything you need to work with PDFs -  tools, all in one place",
+      "Eighteen browser tools, grouped by the job: combine, split, convert, compress, edit, and protect.",
     getStarted: "Get started",
   },
   toolsIndex: {
     titleLead: "All",
     titleAccent: "PDF Tools",
     subtitle:
-      "Discover every free QuickPDFKit tool. Merge, split, compress, convert, and edit PDFs in your browser — private and completely free.",
+      "Eighteen free tools. Merge, split, compress, convert, edit, sign, and protect PDFs in your browser.",
     searchPlaceholder: "Search for tools... (e.g., merge, compress, convert)",
     filterByCategory: "Filter by Category",
     showing: "Showing",
@@ -158,9 +159,9 @@ export const enUi: UiCopy = {
     noToolsHint:
       "Try adjusting your search or filter to find what you're looking for.",
     resetFilters: "Reset Filters",
-    ctaTitle: "Can't Find What You Need?",
+    ctaTitle: "Need the detail behind a tool?",
     ctaText:
-      "We're constantly adding new tools and features. Get in touch and let us know what you'd like to see next.",
+      "Each tool page explains what the button changes. The guides record measured file sizes and the cases where a tool will not help.",
     contactUs: "Contact Us",
   },
   footer: {
@@ -181,7 +182,8 @@ export const enUi: UiCopy = {
     cookies: "Cookies",
     about: "About us",
     contact: "Contact us",
-    blog: "Blog",
+    blog: "Guides",
+    howWeTest: "How we test",
     email: "Email",
     rights: "All rights reserved.",
   },

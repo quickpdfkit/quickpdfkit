@@ -1,4 +1,5 @@
 import AllTools from "@/components/pages/AllTools";
+import SiteScripts from "@/components/seo/SiteScripts";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,5 +18,10 @@ export const metadata = pageMetadata({
 });
 
 export default function ToolsPage() {
-  return <AllTools />;
+  return (
+    <>
+      <SiteScripts />
+      <AllTools />
+    </>
+  );
 }

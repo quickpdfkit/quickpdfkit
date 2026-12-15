@@ -1,0 +1,432 @@
+{
+  "textPdf": {
+    "pages": 1,
+    "originalBytes": 2363,
+    "compressPdfBytes": 1579,
+    "secondCompressBytes": 1579,
+    "hyperCompressBytes": 1534,
+    "header": "%PDF-1.7"
+  },
+  "longTextPdf": {
+    "pages": 6,
+    "originalBytes": 15010,
+    "compressPdfBytes": 8513
+  },
+  "photoPage": {
+    "pngBytes": 8750493,
+    "jpegQuality85Bytes": 1801266,
+    "canvasPngBytes": 8750493,
+    "pdfBytes": 7563284,
+    "fit": {
+      "x": 20,
+      "y": 64.21,
+      "drawWidth": 555,
+      "drawHeight": 713.57,
+      "dpi": 181.62
+    },
+    "embeddedWidth": 1400,
+    "embeddedHeight": 1800,
+    "compressPdfBytes": 7563283,
+    "hyperCompressBytes": 7563239
+  },
+  "textImages": {
+    "small": {
+      "fontPx": 11,
+      "lines": 43,
+      "width": 500,
+      "height": 707,
+      "pngBytes": 21836,
+      "jpegQuality85Bytes": 140940,
+      "pdfFromPng": {
+        "pdfBytes": 13008,
+        "canvasPngBytes": 21836,
+        "fit": {
+          "x": 20,
+          "y": 28.62,
+          "drawWidth": 555,
+          "drawHeight": 784.77,
+          "dpi": 64.86
+        }
+      },
+      "pdfFromJpegSource": {
+        "sourceJpegBytes": 140940,
+        "canvasPngBytes": 51163,
+        "pdfBytes": 39332,
+        "fit": {
+          "x": 20,
+          "y": 28.62,
+          "drawWidth": 555,
+          "drawHeight": 784.77,
+          "dpi": 64.86
+        }
+      }
+    },
+    "screen": {
+      "fontPx": 22,
+      "lines": 53,
+      "width": 1240,
+      "height": 1754,
+      "pngBytes": 646176,
+      "jpegQuality85Bytes": 527451,
+      "pdfFromPng": {
+        "pdfBytes": 423862,
+        "canvasPngBytes": 646176,
+        "fit": {
+          "x": 20,
+          "y": 28.47,
+          "drawWidth": 555,
+          "drawHeight": 785.06,
+          "dpi": 160.86
+        }
+      },
+      "pdfFromJpegSource": {
+        "sourceJpegBytes": 527451,
+        "canvasPngBytes": 1533990,
+        "pdfBytes": 994810,
+        "fit": {
+          "x": 20,
+          "y": 28.47,
+          "drawWidth": 555,
+          "drawHeight": 785.06,
+          "dpi": 160.86
+        }
+      }
+    },
+    "print": {
+      "fontPx": 42,
+      "lines": 56,
+      "width": 2480,
+      "height": 3508,
+      "pngBytes": 1521617,
+      "jpegQuality85Bytes": 1306877,
+      "pdfFromPng": {
+        "pdfBytes": 1033453,
+        "canvasPngBytes": 1521617,
+        "fit": {
+          "x": 20,
+          "y": 28.47,
+          "drawWidth": 555,
+          "drawHeight": 785.06,
+          "dpi": 321.73
+        }
+      },
+      "pdfFromJpegSource": {
+        "sourceJpegBytes": 1306877,
+        "canvasPngBytes": 3884269,
+        "pdfBytes": 2722240,
+        "fit": {
+          "x": 20,
+          "y": 28.47,
+          "drawWidth": 555,
+          "drawHeight": 785.06,
+          "dpi": 321.73
+        }
+      }
+    }
+  },
+  "phoneMerge": {
+    "sources": [
+      {
+        "label": "Cover",
+        "bytes": 11464
+      },
+      {
+        "label": "Page 2",
+        "bytes": 12188
+      },
+      {
+        "label": "Page 3",
+        "bytes": 12399
+      },
+      {
+        "label": "Signature",
+        "bytes": 13343
+      }
+    ],
+    "sourceSumBytes": 49394,
+    "wrongOrderBytes": 47407,
+    "wrongOrderPages": 4,
+    "wrongOrderText": [
+      "Cover",
+      "Page 3",
+      "Page 2",
+      "Signature"
+    ],
+    "rightOrderBytes": 47407,
+    "rightOrderText": [
+      "Cover",
+      "Page 2",
+      "Page 3",
+      "Signature"
+    ]
+  },
+  "form": {
+    "unsignedBytes": 1778,
+    "visualSignatureOnlyBytes": 4321,
+    "fieldValueAfterVisualSignature": "",
+    "fieldValueAfterSetText": "Haitham Maj",
+    "filledBytes": 2180,
+    "pdfjsSawFieldText": [
+      "Name Signature"
+    ]
+  },
+  "openAttempts": {
+    "plainBytes": 850,
+    "encryptedBytes": 1843,
+    "truncatedBytes": 340,
+    "htmlBytes": 59,
+    "pdfjsPlain": {
+      "label": "pdfjs plain",
+      "ok": true,
+      "value": {
+        "pages": 1
+      }
+    },
+    "pdfLibPlain": {
+      "label": "pdf-lib plain",
+      "ok": true,
+      "value": {
+        "pages": 1
+      }
+    },
+    "pdfjsEncrypted": {
+      "label": "pdfjs encrypted",
+      "ok": false,
+      "name": "PasswordException",
+      "message": "No password given"
+    },
+    "pdfLibEncrypted": {
+      "label": "pdf-lib encrypted",
+      "ok": false,
+      "name": "Error",
+      "message": "Input document to `PDFDocument.load` is encrypted. You can use `PDFDocument.load(..., { ignoreEncryption: true })` if you wish to load the document anyways."
+    },
+    "pdfLibEncryptedIgnore": {
+      "label": "pdf-lib encrypted ignoreEncryption",
+      "ok": true,
+      "value": {
+        "pages": 1
+      }
+    },
+    "pdfjsTruncated": {
+      "label": "pdfjs truncated",
+      "ok": false,
+      "name": "InvalidPDFException",
+      "message": "Invalid PDF structure."
+    },
+    "pdfLibTruncated": {
+      "label": "pdf-lib truncated",
+      "ok": false,
+      "name": "Error",
+      "message": "Failed to parse PDF document (line:34 col:276 offset=183): Failed to parse invalid PDF object"
+    },
+    "pdfjsHtml": {
+      "label": "pdfjs html renamed",
+      "ok": false,
+      "name": "InvalidPDFException",
+      "message": "Invalid PDF structure."
+    },
+    "pdfLibHtml": {
+      "label": "pdf-lib html renamed",
+      "ok": false,
+      "name": "Error",
+      "message": "Failed to parse PDF document (line:0 col:118 offset=59): No PDF header found"
+    },
+    "pdfjsEmpty": {
+      "label": "pdfjs empty",
+      "ok": false,
+      "name": "InvalidPDFException",
+      "message": "The PDF file is empty, i.e. its size is zero bytes."
+    },
+    "pdfLibEmpty": {
+      "label": "pdf-lib empty",
+      "ok": false,
+      "name": "Error",
+      "message": "Failed to parse PDF document (line:0 col:0 offset=0): No PDF header found"
+    }
+  },
+  "pdfa": {
+    "header": "%PDF-1.7",
+    "containsPdfaid": false,
+    "containsOutputIntent": false,
+    "containsXpacket": false,
+    "containsPdfa": false,
+    "pageCount": 1,
+    "bytes": 850
+  },
+  "letterCompare": {
+    "paragraphs": 5,
+    "characters": 573,
+    "words": 105,
+    "docxBytes": 7952,
+    "pdfBytes": 2363,
+    "pdfPages": 1
+  },
+  "sizeSplit": {
+    "pages": 8,
+    "bytes": 39615519,
+    "singlePageBytes": [
+      4952486,
+      4952486,
+      4952486,
+      4952486,
+      4952486,
+      4952486,
+      4952486,
+      4952486
+    ],
+    "caps": [
+      10000000,
+      25000000
+    ],
+    "byPartCount": {
+      "2": {
+        "totalPages": 8,
+        "pagesPerPart": 4,
+        "parts": [
+          {
+            "part": 1,
+            "pageStart": 1,
+            "pageEnd": 4,
+            "pages": 4,
+            "bytes": 19808073
+          },
+          {
+            "part": 2,
+            "pageStart": 5,
+            "pageEnd": 8,
+            "pages": 4,
+            "bytes": 19808073
+          }
+        ],
+        "sumBytes": 39616146
+      },
+      "3": {
+        "totalPages": 8,
+        "pagesPerPart": 3,
+        "parts": [
+          {
+            "part": 1,
+            "pageStart": 1,
+            "pageEnd": 3,
+            "pages": 3,
+            "bytes": 14856217
+          },
+          {
+            "part": 2,
+            "pageStart": 4,
+            "pageEnd": 6,
+            "pages": 3,
+            "bytes": 14856217
+          },
+          {
+            "part": 3,
+            "pageStart": 7,
+            "pageEnd": 8,
+            "pages": 2,
+            "bytes": 9904351
+          }
+        ],
+        "sumBytes": 39616785
+      },
+      "4": {
+        "totalPages": 8,
+        "pagesPerPart": 2,
+        "parts": [
+          {
+            "part": 1,
+            "pageStart": 1,
+            "pageEnd": 2,
+            "pages": 2,
+            "bytes": 9904351
+          },
+          {
+            "part": 2,
+            "pageStart": 3,
+            "pageEnd": 4,
+            "pages": 2,
+            "bytes": 9904351
+          },
+          {
+            "part": 3,
+            "pageStart": 5,
+            "pageEnd": 6,
+            "pages": 2,
+            "bytes": 9904351
+          },
+          {
+            "part": 4,
+            "pageStart": 7,
+            "pageEnd": 8,
+            "pages": 2,
+            "bytes": 9904351
+          }
+        ],
+        "sumBytes": 39617404
+      },
+      "8": {
+        "totalPages": 8,
+        "pagesPerPart": 1,
+        "parts": [
+          {
+            "part": 1,
+            "pageStart": 1,
+            "pageEnd": 1,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 2,
+            "pageStart": 2,
+            "pageEnd": 2,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 3,
+            "pageStart": 3,
+            "pageEnd": 3,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 4,
+            "pageStart": 4,
+            "pageEnd": 4,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 5,
+            "pageStart": 5,
+            "pageEnd": 5,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 6,
+            "pageStart": 6,
+            "pageEnd": 6,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 7,
+            "pageStart": 7,
+            "pageEnd": 7,
+            "pages": 1,
+            "bytes": 4952485
+          },
+          {
+            "part": 8,
+            "pageStart": 8,
+            "pageEnd": 8,
+            "pages": 1,
+            "bytes": 4952485
+          }
+        ],
+        "sumBytes": 39619880
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" role="img" aria-labelledby="title">
+  <title id="title">A document that will not open</title>
+  <rect width="800" height="450" fill="#FFF7ED"/>
+  <rect x="80" y="70" width="280" height="310" rx="18" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="4"/>
+  <rect x="108" y="100" width="160" height="14" rx="7" fill="#7F1D1D"/>
+  <rect x="108" y="132" width="210" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="108" y="152" width="180" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="108" y="172" width="200" height="8" rx="4" fill="#FED7AA"/>
+  <rect x="108" y="210" width="120" height="70" rx="8" fill="#FFEDD5" stroke="#7F1D1D" stroke-width="2"/>
+  <text x="430" y="230" fill="#7F1D1D" font-family="Georgia, serif" font-size="42">PDF?</text>
+  <rect x="420" y="260" width="280" height="12" rx="6" fill="#FDBA74"/>
+  <rect x="420" y="286" width="220" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="420" y="306" width="250" height="8" rx="4" fill="#E5E7EB"/>
+</svg>

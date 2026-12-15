@@ -36,7 +36,7 @@ export interface Tool {
   category: string;
 }
 
-export const allTools: Tool[] = [
+const catalog: Tool[] = [
   {
     title: "Word to PDF",
     description: "Convert Word documents to PDF",
@@ -419,7 +419,7 @@ export const allTools: Tool[] = [
   },
   {
     title: "Sign PDF",
-    description: "Add digital signatures to PDF",
+    description: "Place a drawn, typed, or image signature on a page",
     href: "/tools/sign-pdf",
     icon: FileSignature,
     gradient: "from-blue-500 to-purple-600",
@@ -434,3 +434,32 @@ export const allTools: Tool[] = [
     category: "Edit",
   },
 ];
+
+const coreToolOrder = [
+  "/tools/merge-pdf",
+  "/tools/split-pdf-online",
+  "/tools/extract-pdf-pages",
+  "/tools/remove-pdf-pages",
+  "/tools/jpg-to-pdf",
+  "/tools/image-to-pdf-converter",
+  "/tools/pdf-to-jpg",
+  "/tools/word-to-pdf",
+  "/tools/convert-pdf-to-word",
+  "/tools/compress-pdf",
+  "/tools/edit-pdf",
+  "/tools/add-text-to-pdf",
+  "/tools/add-watermark-to-pdf",
+  "/tools/add-page-number-to-pdf",
+  "/tools/crop-pdf",
+  "/tools/rotate-pdf",
+  "/tools/sign-pdf",
+  "/tools/protect-pdf",
+] as const;
+
+export const allTools: Tool[] = coreToolOrder.map((href) => {
+  const tool = catalog.find((item) => item.href === href);
+  if (!tool) {
+    throw new Error(`Missing tool card for ${href}`);
+  }
+  return tool;
+});

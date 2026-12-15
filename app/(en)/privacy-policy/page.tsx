@@ -1,3 +1,4 @@
+import SiteScripts from "@/components/seo/SiteScripts";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import PrivacyPolicy from "@/components/pages/PrivacyPolicy";
@@ -19,6 +20,7 @@ export const metadata = pageMetadata({
 const page = () => {
   return (
     <div>
+      <SiteScripts />
       <Header />
       <PrivacyPolicy />
       <Footer />

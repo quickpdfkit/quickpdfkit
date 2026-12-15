@@ -32,6 +32,7 @@ export default function Footer() {
     { name: copy.about, href: "/about" },
     { name: copy.contact, href: href("/contact") },
     { name: copy.blog, href: "/blog" },
+    { name: copy.howWeTest, href: "/how-we-test" },
   ];
 
   const renderLinks = (links: { name: string; href: string }[]) =>
