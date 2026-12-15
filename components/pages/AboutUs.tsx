@@ -48,6 +48,17 @@ export default function AboutUs() {
             . A person reads that mailbox and usually replies within two business days. Say which tool you used and what the page did. Do not attach a private document.
           </p>
           <p className="text-gray-700 text-base leading-7">
+            The tools and the guides are written by{" "}
+            <Link href="/about/haitham-maj" className="font-medium text-orange-600 underline underline-offset-2">
+              Haitham Maj
+            </Link>
+            , an independent developer in Melbourne. How the numbers in the guides are produced is on the{" "}
+            <Link href="/how-we-test" className="font-medium text-orange-600 underline underline-offset-2">
+              how we test
+            </Link>{" "}
+            page.
+          </p>
+          <p className="text-gray-700 text-base leading-7">
             <Link href="/tools" className="font-medium text-orange-600 underline underline-offset-2">
               Browse the tools
             </Link>

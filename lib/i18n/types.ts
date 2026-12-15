@@ -37,6 +37,7 @@ export interface Dictionary {
     tools: string;
     about: string;
     contact: string;
+    guides: string;
     allTools: string;
     search: string;
     convertToPdf: string;
@@ -130,6 +131,7 @@ export interface Dictionary {
     about: string;
     contact: string;
     blog: string;
+    howWeTest: string;
     email: string;
     rights: string;
   };

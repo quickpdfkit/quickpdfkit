@@ -74,7 +74,7 @@ export default function Hero() {
         </div>
 
         {/* Stats */}
-        <div className="mt-20 hidden grid grid-cols-2 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+        <div className="mt-20 grid grid-cols-2 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
           {copy.stats.map((stat, index) => (
             <div
               key={index}

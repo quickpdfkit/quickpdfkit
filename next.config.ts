@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { toolRedirectRules } from "./config/redirects";
+
+const localePattern = "es|ar|fr|pt|hi";
 
 /**
  * Static security headers for the App Router site.
@@ -120,6 +123,7 @@ const nextConfig: NextConfig = {
     // www.quickpdfkit.com is attached to the Vercel project with no redirect
     // target. This host rule sends it to the apex. The apex domain has no
     // redirect back to www, so the rule cannot loop.
+    const locale = `/:locale(${localePattern})`;
     return [
       {
         source: "/:path*",
@@ -127,6 +131,22 @@ const nextConfig: NextConfig = {
         destination: "https://quickpdfkit.com/:path*",
         permanent: true,
       },
+      ...toolRedirectRules(),
+      { source: `${locale}/tools/:path*`, destination: "/tools/:path*", permanent: true },
+      { source: `${locale}/tools`, destination: "/tools", permanent: true },
+      { source: `${locale}/blog/:path*`, destination: "/blog/:path*", permanent: true },
+      { source: `${locale}/blog`, destination: "/blog", permanent: true },
+      { source: `${locale}/about/:path*`, destination: "/about/:path*", permanent: true },
+      { source: `${locale}/about`, destination: "/about", permanent: true },
+      { source: `${locale}/contact`, destination: "/contact", permanent: true },
+      { source: `${locale}/privacy-policy`, destination: "/privacy-policy", permanent: true },
+      { source: `${locale}/cookies`, destination: "/cookies", permanent: true },
+      { source: `${locale}/terms-conditions`, destination: "/terms-conditions", permanent: true },
+      { source: `${locale}/faq`, destination: "/faq", permanent: true },
+      { source: `${locale}/feature`, destination: "/feature", permanent: true },
+      { source: `${locale}/how-we-test`, destination: "/how-we-test", permanent: true },
+      { source: `${locale}/:toolId`, destination: "/tools/:toolId", permanent: true },
+      { source: locale, destination: "/", permanent: true },
     ];
   },
   async headers() {

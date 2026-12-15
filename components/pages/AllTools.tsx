@@ -11,12 +11,11 @@ import { useLocalizedTools } from "@/components/i18n/useLocalizedTools";
 
 const CATEGORY_KEYS = [
   "All",
-  "Convert",
-  "Edit",
   "Organize",
-  "Security",
+  "Convert",
   "Optimize",
-  "View",
+  "Edit",
+  "Security",
 ] as const;
 
 export default function AllTools() {

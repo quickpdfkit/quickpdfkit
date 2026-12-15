@@ -1,3 +1,4 @@
+import SiteScripts from "@/components/seo/SiteScripts";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import BlogPage from "@/components/pages/BlogPage";
@@ -6,9 +7,9 @@ import { blogPosts } from "@/config/blogPosts";
 import { blogIndexJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Blog",
+  title: "Guides",
   description:
-    "Tips and guides from QuickPDFKit on merging, splitting, compressing, and editing PDFs privately in your browser.",
+    "Guides from Haitham Maj on merging, splitting, compressing, converting, and fixing PDFs in the browser, with measured file sizes where a number is cited.",
   path: "/blog",
   keywords: [
     "QuickPDFKit blog",
@@ -23,6 +24,7 @@ export const metadata = pageMetadata({
 const page = () => {
   return (
     <div>
+      <SiteScripts />
       <JsonLd
         data={blogIndexJsonLd(
           blogPosts.map((post) => ({
@@ -35,7 +37,7 @@ const page = () => {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
+          { name: "Guides", path: "/blog" },
         ])}
       />
       <Header />

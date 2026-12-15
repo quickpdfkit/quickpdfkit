@@ -1,6 +1,9 @@
 import Header from "@/components/layout/Header";
 import Hero from "@/components/layout/Hero";
+import HomeIntro from "@/components/layout/HomeIntro";
+import LatestGuides from "@/components/layout/LatestGuides";
 import ToolsGrid from "@/components/layout/ToolsGrid";
+import SiteScripts from "@/components/seo/SiteScripts";
 import Features from "@/components/layout/Features";
 import HowItWorks from "@/components/layout/HowItWorks";
 import Footer from "@/components/layout/Footer";
@@ -42,9 +45,12 @@ export default function Home() {
           })),
         })}
       />
+      <SiteScripts />
       <Header />
       <Hero />
+      <HomeIntro />
       <ToolsGrid />
+      <LatestGuides />
       <Features />
       <HowItWorks />
       <Footer />

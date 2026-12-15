@@ -7,12 +7,10 @@ import {
   Menu,
   X,
   Search,
-  Heart,
   ChevronDown,
   FileText,
   Image as ImageIcon,
   Lock,
-  Unlock,
   Scissors,
   Minimize2,
   FileEdit,
@@ -22,7 +20,6 @@ import {
 } from "lucide-react";
 import { useI18n, useLocalizedHref } from "@/components/i18n/I18nProvider";
 import { useLocalizedTools } from "@/components/i18n/useLocalizedTools";
-import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
 export default function Header() {
   const { dictionary } = useI18n();
@@ -69,8 +66,9 @@ export default function Header() {
   const convertToPdfTools = [
     { name: copy.imageToPdf, href: href("/tools/image-to-pdf-converter"), icon: ImageIcon },
     { name: copy.jpgToPdf, href: href("/tools/jpg-to-pdf"), icon: ImageIcon },
-    { name: copy.pngToPdf, href: href("/tools/png-to-pdf-converter"), icon: ImageIcon },
-    { name: copy.webpToPdf, href: href("/tools/webp-to-pdf-converter"), icon: ImageIcon },
+    { name: "PDF to JPG", href: href("/tools/pdf-to-jpg"), icon: ImageIcon },
+    { name: "Word to PDF", href: href("/tools/word-to-pdf"), icon: FileText },
+    { name: "PDF to Word", href: href("/tools/convert-pdf-to-word"), icon: FileText },
   ];
 
   const editTools = [
@@ -221,6 +219,14 @@ export default function Header() {
               </div>
 
               <Link
+                href="/blog"
+                className="px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors relative group"
+              >
+                {copy.guides}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 group-hover:w-full transition-all duration-300" />
+              </Link>
+
+              <Link
                 href="/about"
                 className="px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors relative group"
               >
@@ -249,7 +255,6 @@ export default function Header() {
               </button>
 
               {/* Login Button - Desktop */}
-              <LanguageSwitcher />
               <Link
                 href={href("/tools")}
                 className="hidden sm:flex items-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-medium transition-all shadow-sm hover:shadow-md"
@@ -291,6 +296,13 @@ export default function Header() {
                 onClick={() => setIsMenuOpen(false)}
               >
                 {copy.allTools}
+              </Link>
+              <Link
+                href="/blog"
+                className="block px-4 py-2 text-gray-600 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {copy.guides}
               </Link>
               <Link
                 href="/about"

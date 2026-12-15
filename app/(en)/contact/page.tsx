@@ -1,3 +1,4 @@
+import SiteScripts from "@/components/seo/SiteScripts";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import ContactUs from "@/components/pages/ContactUs";
@@ -16,6 +17,7 @@ export const metadata = pageMetadata({
 const page = () => {
   return (
     <div>
+      <SiteScripts />
       <Header />
       <ContactUs />
       <Footer />

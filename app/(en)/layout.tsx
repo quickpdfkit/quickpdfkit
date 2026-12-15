@@ -8,7 +8,6 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
-import SiteScripts from "@/components/seo/SiteScripts";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 
@@ -89,7 +88,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SiteScripts />
         <I18nProvider locale="en" dictionary={getDictionary("en")}>
           {children}
         </I18nProvider>

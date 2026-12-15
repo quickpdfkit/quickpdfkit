@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { blogCategories } from "@/config/blogCategories";
 import {
-  blogPosts,
   blogReadingMinutes,
+  postsInCategory,
   type BlogBlock,
   type BlogPost,
   type InlinePart,
 } from "@/config/blogPosts";
+import { AUTHOR_NAME, AUTHOR_PATH } from "@/lib/seo";
 
 function formatDate(isoDate: string): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -70,7 +72,10 @@ function Block({ block }: { block: BlogBlock }) {
 }
 
 export default function BlogArticle({ post }: { post: BlogPost }) {
-  const others = blogPosts.filter((item) => item.slug !== post.slug);
+  const others = postsInCategory(post.category)
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 4);
+  const category = blogCategories[post.category];
 
   return (
     <section className="py-32 px-4 bg-gradient-to-br from-orange-50 via-white to-gray-50">
@@ -81,7 +86,11 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
           </Link>
           <span aria-hidden="true"> / </span>
           <Link href="/blog" className="hover:text-orange-600">
-            Blog
+            Guides
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={`/blog/category/${category.slug}`} className="hover:text-orange-600">
+            {category.title}
           </Link>
           <span aria-hidden="true"> / </span>
           <span className="text-gray-700">{post.title}</span>
@@ -94,11 +103,17 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
           <p className="text-gray-700 text-lg leading-8 mb-4">{post.description}</p>
           <p className="text-sm text-gray-500">
             <time dateTime={post.published}>{formatDate(post.published)}</time>
+            {post.modified && post.modified !== post.published ? (
+              <>
+                <span aria-hidden="true"> · </span>
+                Updated <time dateTime={post.modified}>{formatDate(post.modified)}</time>
+              </>
+            ) : null}
             <span aria-hidden="true"> · </span>
             {blogReadingMinutes(post)} min read
             <span aria-hidden="true"> · </span>
-            <Link href="/about" className="hover:text-orange-600">
-              QuickPDFKit
+            <Link href={AUTHOR_PATH} className="hover:text-orange-600">
+              {AUTHOR_NAME}
             </Link>
           </p>
         </header>
@@ -139,7 +154,7 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
 
         <aside className="mt-10">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-            More from the blog
+            More in {category.title}
           </h2>
           <ul className="grid gap-4">
             {others.map((item) => (

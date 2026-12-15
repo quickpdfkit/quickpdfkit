@@ -1,3 +1,6 @@
+import type { BlogCategorySlug } from "@/config/blogCategories";
+import { newGuides } from "@/config/guides";
+
 export type InlinePart = string | { href: string; label: string };
 
 export type BlogBlock =
@@ -14,9 +17,11 @@ export type BlogToolLink = {
 
 export type BlogPost = {
   slug: string;
+  category: BlogCategorySlug;
   title: string;
   description: string;
   published: string;
+  modified?: string;
   image: string;
   imageAlt: string;
   keywords: string[];
@@ -50,13 +55,27 @@ export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
 
-export const blogPosts: BlogPost[] = [
+export function postsByDate(): BlogPost[] {
+  return [...blogPosts].sort((a, b) => {
+    const byDate = b.published.localeCompare(a.published);
+    if (byDate !== 0) return byDate;
+    return blogPosts.indexOf(a) - blogPosts.indexOf(b);
+  });
+}
+
+export function postsInCategory(category: BlogCategorySlug): BlogPost[] {
+  return postsByDate().filter((post) => post.category === category);
+}
+
+const existingGuides: BlogPost[] = [
   {
     slug: "how-to-merge-pdfs-in-your-browser",
+    category: "how-to",
     title: "How to Merge PDFs in Your Browser",
     description:
       "Combine PDFs locally in your browser: set page order, keep only the pages you need, and check the file before you send it.",
-    published: "2026-10-08",
+    published: "2026-11-06",
+    modified: "2026-12-15",
     image: "/img/blog/merge-pdfs.svg",
     imageAlt: "Illustration of two documents combining into one PDF",
     keywords: [
@@ -72,9 +91,9 @@ export const blogPosts: BlogPost[] = [
         description: "Combine PDFs in the order you choose, with an optional page range on each file.",
       },
       {
-        href: "/tools/merge-pdf-and-images",
-        label: "Merge PDF and images",
-        description: "Build one PDF from PDF files and photos without a separate conversion step.",
+        href: "/tools/jpg-to-pdf",
+        label: "JPG to PDF",
+        description: "Turn photos into PDF pages first. Merge PDF accepts PDF files only.",
       },
     ],
     blocks: [
@@ -155,9 +174,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         parts: [
-          "Photos mixed with PDFs do not need a separate conversion first. ",
-          { href: "/tools/merge-pdf-and-images", label: "Merge PDF and images" },
-          " accepts both and still processes them locally. Drop the photos in the position where the reader should see them, not at the end by default.",
+          "Photos are not PDFs yet. Turn them into pages with ",
+          { href: "/tools/jpg-to-pdf", label: "JPG to PDF" },
+          " or ",
+          { href: "/tools/image-to-pdf-converter", label: "Image to PDF" },
+          ", which both have up and down buttons for order, then merge that PDF with the other files. Merge PDF itself only accepts PDF files, and it reorders them by dragging rows.",
         ],
       },
       {
@@ -170,10 +191,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "compress-a-pdf-without-uploading-it",
+    category: "how-to",
     title: "Compress a PDF Without Uploading It",
     description:
       "Shrink a PDF in your browser, see what actually gets smaller, and keep the original when the rewrite does not help.",
-    published: "2026-10-16",
+    published: "2026-11-06",
+    modified: "2026-12-15",
     image: "/img/blog/compress-pdf.svg",
     imageAlt: "Illustration of a large PDF reduced to a smaller file",
     keywords: [
@@ -189,9 +212,9 @@ export const blogPosts: BlogPost[] = [
         description: "Rebuild a PDF locally with object streams and compare the new size with the original.",
       },
       {
-        href: "/tools/hyper-compress-pdf",
-        label: "Hyper Compress PDF",
-        description: "Clear document info and rewrite the file structure. Judge the result by the size you see.",
+        href: "/blog/why-a-pdf-is-large",
+        label: "Why a PDF is large",
+        description: "Measured sizes for a text PDF and a photo page, including a second compress pass that did not move.",
       },
     ],
     blocks: [
@@ -215,8 +238,9 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         parts: [
-          { href: "/tools/hyper-compress-pdf", label: "Hyper Compress PDF" },
-          " adds a choice. Light clears the title, author, subject, keywords, producer, and creator fields and leaves the structure alone. Recommended also rewrites the file with object streams. Use Light when you only want the document info gone, and Recommended when you also want a tighter file. The page shows the original size and the new size. If the tool says the PDF is already optimized, or the new file is the same size or larger, keep the original. A larger download is a signal to stop, not a file to send.",
+          "There is one public compressor. It does not clear the author field, and it does not recompress photographs. The page shows the original size and the new size. If the new file is the same size or larger, keep the original. A measured photo page dropped by one byte. The numbers are in ",
+          { href: "/blog/why-a-pdf-is-large", label: "why a PDF is large" },
+          ".",
         ],
       },
       {
@@ -230,11 +254,9 @@ export const blogPosts: BlogPost[] = [
             "Open the original and note the page count, a heading, and one page that contains a picture or a fine line. You need something to compare.",
           ],
           [
-            "Choose ",
+            "Open ",
             { href: "/tools/compress-pdf", label: "Compress PDF" },
-            " for a straightforward rebuild, or ",
-            { href: "/tools/hyper-compress-pdf", label: "Hyper Compress PDF" },
-            " if you also want the document info cleared.",
+            " and run it once. A second pass on an already rebuilt file is not a different operation.",
           ],
           [
             "Select the file from your device. The word upload on the page means choosing a local file. It does not send the PDF to a QuickPDFKit server.",
@@ -260,7 +282,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         parts: [
-          "Clearing metadata is permanent in the copy you just made. That is useful when the author field names a staff member you do not want in a client packet. It is a mistake if you still need that title or author on your own archive. Run the hyper tool on a copy. The ",
+          "Compress PDF does not blank the author, title, or producer fields. If a staff name in document properties matters, check those properties in a viewer and decide whether the original should go out at all. The ",
           { href: "/blog/checklist-share-a-pdf-securely", label: "sharing checklist" },
           " puts metadata in the wider list of things to review before a file goes out.",
         ],
@@ -289,10 +311,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "pdf-vs-word-when-to-convert",
+    category: "comparisons",
     title: "PDF vs Word: When to Convert",
     description:
       "Choose PDF or Word for the job you actually have, and convert only when the other format solves a real problem.",
-    published: "2026-10-24",
+    published: "2026-11-06",
     image: "/img/blog/pdf-vs-word.svg",
     imageAlt: "Illustration of a PDF document beside a Word document",
     keywords: [
@@ -406,10 +429,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-split-a-large-pdf-safely",
+    category: "how-to",
     title: "How to Split a Large PDF Safely",
     description:
       "Cut a large PDF into the pages you mean to share, without uploading it, and check the edges of every piece.",
-    published: "2026-10-30",
+    published: "2026-11-06",
+    modified: "2026-12-15",
     image: "/img/blog/split-pdf.svg",
     imageAlt: "Illustration of one PDF divided into smaller documents",
     keywords: [
@@ -425,9 +450,9 @@ export const blogPosts: BlogPost[] = [
         description: "Save selected pages as separate files, or group ranges into multi-page PDFs.",
       },
       {
-        href: "/tools/split-pdf-into-parts",
-        label: "Split PDF into parts",
-        description: "Divide the whole document into a number of pieces by page count.",
+        href: "/blog/split-a-pdf-to-fit-a-size-limit",
+        label: "Split a PDF to fit a size limit",
+        description: "Measured part sizes for an eight-page photo PDF against 10,000,000-byte and 25,000,000-byte caps.",
       },
       {
         href: "/tools/merge-pdf",
@@ -478,11 +503,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         parts: [
-          "A mailbox that rejects anything over 10 MB, and a PDF that will not ",
-          { href: "/blog/compress-a-pdf-without-uploading-it", label: "compress" },
-          " because it is mostly images, is a job for ",
-          { href: "/tools/split-pdf-into-parts", label: "Split PDF into parts" },
-          ". You choose how many parts. The tool divides the page count as evenly as it can. It does not aim at a file size. A part full of photos can still be over the limit while a part full of text is tiny. Check the size of each download. If one part is still too large, split that part again or cut by a range you choose.",
+          "A size cap is a different problem from a page range. ",
+          { href: "/tools/split-pdf-online", label: "Split PDF" },
+          " writes the groups you type, separated with a vertical bar, and each group is its own file. It does not aim at a byte limit. A part full of photos can still be over the limit while a part full of text is tiny. Check the size of each download. The measured example, an eight-page photo PDF, is in ",
+          { href: "/blog/split-a-pdf-to-fit-a-size-limit", label: "split a PDF to fit a size limit" },
+          ".",
         ],
       },
       {
@@ -529,10 +554,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "checklist-share-a-pdf-securely",
+    category: "how-to",
     title: "Checklist: Share a PDF Securely",
     description:
       "Ten checks before you send a PDF: the right file, extra pages, metadata, watermarks, passwords, and the channel you use.",
-    published: "2026-11-05",
+    published: "2026-11-06",
+    modified: "2026-12-15",
     image: "/img/blog/share-pdf-securely.svg",
     imageAlt: "Illustration of a locked PDF marked as a draft",
     keywords: [
@@ -551,11 +578,6 @@ export const blogPosts: BlogPost[] = [
         href: "/tools/add-watermark-to-pdf",
         label: "Add a watermark",
         description: "Mark a copy as a draft or with the recipient's name so a forward is obvious.",
-      },
-      {
-        href: "/tools/add-pdf-meta-data",
-        label: "Edit PDF metadata",
-        description: "Review or change the title, author, subject, and keywords before the file goes out.",
       },
       {
         href: "/tools/sign-pdf",
@@ -590,10 +612,8 @@ export const blogPosts: BlogPost[] = [
           ],
           [
             "Decide whether document info matters. PDFs often store an author, a title, and the app that created them. That can reveal a staff name or an internal project. ",
-            { href: "/tools/add-pdf-meta-data", label: "Edit PDF metadata" },
-            " changes the title, author, subject, and keywords locally. ",
-            { href: "/tools/hyper-compress-pdf", label: "Hyper Compress PDF" },
-            " can clear title, author, subject, keywords, producer, and creator when a plainer copy is acceptable. Clear those fields on the copy you send. Keep your own original. What actually gets smaller is covered in the ",
+            { href: "/tools/compress-pdf", label: "Compress PDF" },
+            " does not clear those fields. Open the file in a viewer and read Document Properties before you send it. If the author line has to go, edit the source and export again. What actually gets smaller is covered in the ",
             { href: "/blog/compress-a-pdf-without-uploading-it", label: "compression guide" },
             ".",
           ],
@@ -656,10 +676,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "is-it-safe-to-use-online-pdf-tools",
+    category: "explainers",
     title: "Is It Safe to Use Online PDF Tools?",
     description:
       "What happens to a file on an upload site versus a tool that runs in the browser, and what ads and analytics still see.",
-    published: "2026-11-18",
+    published: "2026-11-26",
     image: "/img/blog/safe-pdf-tools.svg",
     imageAlt: "Illustration of a PDF staying on a laptop while a browser window is open",
     keywords: [
@@ -827,10 +848,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "clean-up-a-scanned-pdf",
+    category: "how-to",
     title: "How to Clean Up a Scanned PDF Before You Send It",
     description:
       "Turn sideways scans upright, trim the dirty edge, drop blank pages, and add page numbers that match the file you will actually send.",
-    published: "2026-11-25",
+    published: "2026-11-26",
     image: "/img/blog/clean-scan.svg",
     imageAlt: "Illustration of a tilted scan being straightened on a page",
     keywords: [
@@ -995,3 +1017,5 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+export const blogPosts: BlogPost[] = [...newGuides, ...existingGuides];

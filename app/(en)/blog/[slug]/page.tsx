@@ -1,3 +1,4 @@
+import SiteScripts from "@/components/seo/SiteScripts";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import BlogArticle from "@/components/blog/BlogArticle";
@@ -56,19 +57,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div>
+      <SiteScripts />
       <JsonLd
         data={blogPostingJsonLd({
           title: post.title,
           description: post.description,
           path,
           datePublished: post.published,
+          dateModified: post.modified ?? post.published,
           imagePath: post.image,
         })}
       />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
+          { name: "Guides", path: "/blog" },
           { name: post.title, path },
         ])}
       />

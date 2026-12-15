@@ -32,13 +32,15 @@ export function absoluteUrl(path: string): string {
 /** Visible pages that should not appear in Google's index. */
 export const NOINDEX_FOLLOW = "noindex,follow";
 
+export const AUTHOR_NAME = "Haitham Maj";
+export const AUTHOR_PATH = "/about/haitham-maj";
+
 export function pageMetadata({
   title,
   description,
   path,
   keywords,
   locale = "en",
-  languages,
   noIndex = false,
   canonicalPath,
   robots,
@@ -48,7 +50,6 @@ export function pageMetadata({
   path: string;
   keywords?: string[];
   locale?: AppLocale;
-  languages?: Record<string, string>;
   noIndex?: boolean;
   canonicalPath?: string;
   robots?: NonNullable<Metadata["robots"]>;
@@ -65,18 +66,10 @@ export function pageMetadata({
     keywords,
     alternates: {
       canonical,
-      ...(languages ? { languages } : {}),
     },
     openGraph: {
       type: "website",
       locale: OG_LOCALE[locale],
-      ...(languages
-        ? {
-            alternateLocale: (Object.keys(OG_LOCALE) as AppLocale[])
-              .filter((code) => code !== locale)
-              .map((code) => OG_LOCALE[code]),
-          }
-        : {}),
       url: canonical,
       siteName: SITE_NAME,
       title: fullTitle,
@@ -206,9 +199,9 @@ export function blogPostingJsonLd({
     image: absoluteUrl(imagePath ?? "/og-image.png"),
     inLanguage: "en",
     author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: absoluteUrl(AUTHOR_PATH),
     },
     publisher: {
       "@type": "Organization",
@@ -218,6 +211,22 @@ export function blogPostingJsonLd({
         "@type": "ImageObject",
         url: absoluteUrl("/og-image.png"),
       },
+    },
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: AUTHOR_NAME,
+    url: absoluteUrl(AUTHOR_PATH),
+    jobTitle: "Independent developer",
+    description:
+      "Independent developer in Melbourne, Australia. Builds and tests the PDF tools on QuickPDFKit.",
+    homeLocation: {
+      "@type": "Place",
+      name: "Melbourne, Australia",
     },
   };
 }
@@ -241,10 +250,10 @@ export function blogIndexJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `${SITE_NAME} Blog`,
+    name: `${SITE_NAME} Guides`,
     url: absoluteUrl("/blog"),
     description:
-      "Guides from QuickPDFKit on merging, compressing, converting, splitting, and sharing PDFs privately in the browser.",
+      "Guides by Haitham Maj on merging, compressing, converting, splitting, and fixing PDFs in the browser.",
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
